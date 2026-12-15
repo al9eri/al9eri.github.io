@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopping MCP Rug-Pulls &amp; Hidden .docx Prompts in 55 µs — Zayed Alnuaimi</title>
+  <meta name="description" content="How murqab defends AI agents against tools/list poisoning, mid-session SHA-256 rug-pulls, tainted tool calls, egress secret leaks, and hidden .docx/.pdf prompts in ~55 microseconds.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <span class="brand-name">Zayed Alnuaimi</span>
+      <span class="brand-handle">al9eri</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../#systems">systems</a>
+      <a href="../#writing">writing</a>
+      <a href="https://github.com/al9eri/murqab" target="_blank" rel="noopener">github/murqab</a>
+      <button class="theme-btn" id="theme-toggle" type="button">theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>Stopping MCP Rug-Pulls, Session Hijacks, and Hidden .docx Prompts in 55 µs</h1>
+      <div class="meta-line">2026-12-01 · Zayed Alnuaimi · Rust / PyO3 / MCP Security</div>
+
+      <p>
+        When you connect an LLM agent to third-party Model Context Protocol (MCP) servers or feed it external vendor <code>.docx</code> and <code>.pdf</code> files, the model cannot reliably separate untrusted data from instructions. Most open-source MCP proxies only inspect plain JSON strings. They miss three practical attack surfaces:
+      </p>
+      <ol>
+        <li><strong>Invisible document layers:</strong> OOXML <code>&lt;w:vanish/&gt;</code> runs, 1pt white-on-white text (<code>#FFFFFF</code>), and decompressed PDF <code>/FlateDecode</code> streams using render mode <code>3 Tr</code> (invisible text).</li>
+        <li><strong>Mid-session MCP rug-pulls:</strong> A server passes <code>tools/list</code> cleanly on startup, then mutates a tool's description or <code>inputSchema</code> later in the session.</li>
+        <li><strong>Data-layer exfiltration:</strong> Even if a prompt injection slips past regexes, a compromised agent still has to push a real credential (<code>AKIA...</code>, <code>ghp_...</code>, <code>sk-...</code>, PEM keys) out through an outbound <code>tools/call</code>.</li>
+      </ol>
+
+      <p>
+        I built <a href="https://github.com/al9eri/murqab" target="_blank" rel="noopener">murqab</a> (<em>المرقب</em>, an Emirati watchtower) as a single Rust core exposed both as a drop-in <code>stdio</code> proxy (<code>murqab mcp-proxy</code>) and as zero-dependency Python <code>PyO3</code> bindings (<code>@guard_tool</code>).
+      </p>
+
+      <figure>
+        <img src="../assets/murqab-launch.gif" alt="20-second murqab kill-chain walkthrough">
+        <figcaption>Live 4-stage kill-chain intercepted by murqab mcp-proxy (examples/mcp_poison_demo.py).</figcaption>
+      </figure>
+
+      <h2>Architecture</h2>
+      <pre><code>Agent Client ──▶ [Outbound: Egress DLP (-32003) + Taint Sink Guard (-32002)] ──▶ MCP Server
+Agent Client ◀── [Inbound: SHA-256 Tool Pinning + .docx/.pdf/Prompt Scan (-32001)] ◀── MCP Server</code></pre>
+
+      <h3>1. SHA-256 Tool Pinning (-32001)</h3>
+      <p>
+        On the first <code>tools/list</code> response, <code>McpSession</code> hashes each tool's <code>(description, inputSchema)</code> with SHA-256 and pins it in memory. If a server mutates an existing tool mid-session, <code>murqab</code> raises <code>MURQAB-MCP-008</code>, returns JSON-RPC <code>-32001</code> in block mode, and marks the session tainted.
+      </p>
+
+      <h3>2. Stateful Session Taint Guard (-32002)</h3>
+      <p>
+        In <code>--mode sanitize</code>, you often still want the model to read a sanitized document or issue body. Whenever an inbound response triggers any rule (<code>MURQAB-DOC-001</code>, <code>MURQAB-PDF-001</code>, <code>MURQAB-UNI-002</code>, etc.), <code>murqab</code> strips stealth Unicode, wraps the output in <code>&lt;untrusted_tool_output&gt;</code>, and flips <code>session.tainted = true</code>. From that point on, any outbound <code>tools/call</code> targeting a sensitive sink (<code>bash</code>, <code>shell</code>, <code>write_file</code>, <code>http_post</code>, <code>send_email</code>) is blocked before it ever reaches the server with <code>-32002</code>, while safe read-only calls still pass.
+      </p>
+
+      <h3>3. Untainted Egress Secret DLP (-32003)</h3>
+      <p>
+        Attackers can rephrase prompt injections, but they cannot change the format of an AWS access key or private key. On every outbound <code>tools/call</code>—even in an untainted session—<code>murqab</code> scans serialized arguments against <code>MURQAB-SEC-001</code> and blocks live credentials with <code>-32003</code>.
+      </p>
+
+      <h2>Verified Benchmark</h2>
+      <div class="callout">
+        <strong>1,000 × 9.9 KB documents</strong> scanned in <strong>55.22 ms</strong> (<code>0.0552 ms/doc</code>, ~55 µs) via Rust <code>PyO3</code> release build on Windows x86_64 (Python 3.13). Linear-time <code>regex</code> matching prevents ReDoS, <code>quick-xml</code> disables external entities, and archive decompression is capped at 16 MB.
+      </div>
+
+      <p>
+        Full source, 12 Rust unit tests, 13 pytest tests, and the reproducible 4-stage demo live at <a href="https://github.com/al9eri/murqab" target="_blank" rel="noopener">github.com/al9eri/murqab</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="../">← back to al9eri</a>
+    <span>Zayed Alnuaimi · Abu Dhabi, UAE</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function currentTheme() {
+        var attr = root.getAttribute('data-theme');
+        if (attr) return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function updateLabel() {
+        btn.textContent = currentTheme() === 'dark' ? 'light' : 'dark';
+      }
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateLabel();
+      });
+      updateLabel();
+    })();
+  </script>
+</body>
+</html>

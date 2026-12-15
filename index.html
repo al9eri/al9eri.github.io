@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zayed Alnuaimi (al9eri)</title>
+  <meta name="description" content="Zayed Alnuaimi — AI security, compliance software, and systems engineering in Abu Dhabi, UAE.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <span class="brand-name">Zayed Alnuaimi</span>
+      <span class="brand-handle">al9eri</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#systems">systems</a>
+      <a href="#writing">writing</a>
+      <a href="#talks">talks</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="lead">
+      Salaam, I'm Zayed. I build AI security tools, compliance software, and low-level systems in Abu Dhabi while finishing my B.Sc. in Computer Science (Cyber Security) at Khalifa University.
+    </p>
+    <p>
+      I'm the Founder &amp; CEO of <a href="https://barmous.ae" target="_blank" rel="noopener">Barmous Compliance</a> (AI-assisted, human-approved GRC across 7 UAE &amp; global frameworks; CyberE71 and AWS backed) and Co-Founder &amp; CEO of <a href="https://nemu.ae/" target="_blank" rel="noopener">Nemu</a>. Previously in Group Risk Management at First Abu Dhabi Bank (FAB), and certified <strong>ISO/IEC 27001:2022 Lead Auditor</strong>.
+    </p>
+
+    <div class="links-row">
+      <a href="https://github.com/al9eri" target="_blank" rel="noopener">github/al9eri</a>
+      <a href="https://www.linkedin.com/in/zayedalnuaimi" target="_blank" rel="noopener">linkedin/zayedalnuaimi</a>
+      <a href="https://barmous.ae" target="_blank" rel="noopener">barmous.ae</a>
+      <a href="https://nemu.ae/" target="_blank" rel="noopener">nemu.ae</a>
+      <a href="https://kucsc.net" target="_blank" rel="noopener">kucsc.net</a>
+    </div>
+
+    <section id="systems">
+      <h2>Systems &amp; Open Source</h2>
+      <ul class="item-list">
+        <li>
+          <div class="item-head">
+            <span>
+              <a class="item-title" href="https://github.com/al9eri/murqab" target="_blank" rel="noopener">murqab</a>
+              <span class="item-links">
+                <a href="./notes/murqab-mcp-firewall.html">[writeup]</a>
+              </span>
+            </span>
+            <span class="item-tags">Rust · PyO3 · MCP</span>
+          </div>
+          <p class="item-desc">
+            Bidirectional MCP <code>stdio</code> security firewall and <code>.docx</code>/<code>.pdf</code> stealth-text unpacker. Stops <code>tools/list</code> poisoning, SHA-256 rug-pulls (<code>-32001</code>), tainted sinks (<code>-32002</code>), and secret leaks (<code>-32003</code>) in ~55 µs per 10 KB doc.
+          </p>
+        </li>
+        <li>
+          <div class="item-head">
+            <a class="item-title" href="https://github.com/al9eri/ku-elearn-companion" target="_blank" rel="noopener">ku-elearn-companion</a>
+            <span class="item-tags">Rust · Python · SQLite FTS5</span>
+          </div>
+          <p class="item-desc">
+            Windows &amp; macOS desktop radar and native Rust MCP server (<code>ku-elearn-mcp</code>) for Khalifa University courses. Cached launch in 47 ms, slide search in 12 ms across 2,394+ pages, and a local vault for deleted/edited files.
+          </p>
+        </li>
+        <li>
+          <div class="item-head">
+            <a class="item-title" href="https://github.com/HaLTic/Ai_Security_Ledger_Project" target="_blank" rel="noopener">Ai_Security_Ledger_Project</a>
+            <span class="item-tags">Python · AI Security</span>
+          </div>
+          <p class="item-desc">
+            Seven-layer fail-closed security architecture for an autonomous trading agent reviewed by an independent cross-provider AI Guardian, with deterministic price replay, role-scoped keys, and SHA-256 hash-chained audit logs.
+          </p>
+        </li>
+        <li>
+          <div class="item-head">
+            <a class="item-title" href="https://github.com/al9eri/pulse-edge-ai" target="_blank" rel="noopener">pulse-edge-ai</a>
+            <span class="item-tags">C · TinyML · ESP32-S3</span>
+          </div>
+          <p class="item-desc">
+            On-device PPG causal <code>sosfilt</code> conditioning (1.7e-9 <code>scipy</code> parity), Int8 1D-CNN anomaly detection (0.706 PR-AUC, 1.5 ms/window), Core-0 C++ fallback, and STRIDE-hardened WebSocket telemetry.
+          </p>
+        </li>
+        <li>
+          <div class="item-head">
+            <span>
+              <a class="item-title" href="https://github.com/al9eri/systems-and-algorithms" target="_blank" rel="noopener">systems-and-algorithms</a>
+              <span class="item-links">
+                <a href="https://github.com/al9eri/rip-network-automation" target="_blank" rel="noopener">[rip-network-automation]</a>
+              </span>
+            </span>
+            <span class="item-tags">C11 · POSIX · Cisco IOS</span>
+          </div>
+          <p class="item-desc">
+            POSIX concurrency (<code>pthreads</code>, semaphores, mutexes), System V shared memory (<code>shmget</code>), raw TCP sockets in C11, plus a Netmiko SSH fault-injection harness measuring Cisco RIPv2 failover (~25.5 s).
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="writing">
+      <h2>Writing &amp; Notes</h2>
+      <ul class="dated-list">
+        <li>
+          <span class="date">2026-12-01</span>
+          <span class="entry-text">
+            <a href="./notes/murqab-mcp-firewall.html">Stopping MCP Rug-Pulls, Session Hijacks, and Hidden .docx Prompts in 55 µs</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="talks">
+      <h2>Talks, Press &amp; Recognition</h2>
+      <ul class="dated-list">
+        <li>
+          <span class="date">2026-11</span>
+          <span class="entry-text">Speaker, <strong>CyberE71 × Meta × UAE Cyber Security Council</strong> — UAE cybersecurity laws, PDPL, and AI/wearable security.</span>
+        </li>
+        <li>
+          <span class="date">2026-09</span>
+          <span class="entry-text">Featured Founder &amp; Interview, <a href="https://www.wam.ae/a/c2b4mdi" target="_blank" rel="noopener">Emirates News Agency (WAM)</a>.</span>
+        </li>
+        <li>
+          <span class="date">2026-07</span>
+          <span class="entry-text">Featured Founder &amp; CEO, <a href="https://gulfnews.com/uae/education/khalifa-university-students-develop-ai-platform-to-simplify-cybersecurity-compliance-1.500614032" target="_blank" rel="noopener">Gulf News</a>.</span>
+        </li>
+        <li>
+          <span class="date">2026</span>
+          <span class="entry-text">Panelist at <a href="https://gprcsummit.com/speaker/zayed-alnuaimi/" target="_blank" rel="noopener">G[P]RC Summit 2026</a> · Exhibited at GISEC Global 2026 (CyberE71) &amp; Make it in the Emirates · Invited speaker, SEF Academy '27.</span>
+        </li>
+        <li>
+          <span class="date">2024–2026</span>
+          <span class="entry-text"><strong>KU Cybersecurity Club (KUCSC)</strong> — Founder &amp; Strategic Advisor (past President). Scaled the UAE AI &amp; Cyber Security Summer School to 750+ participants across all 7 Emirates with the UAE Cyber Security Council and Google.org.</span>
+        </li>
+        <li>
+          <span class="date">Awards</span>
+          <span class="entry-text">1st Place <strong>Sandooq Al Watan</strong> Cybersecurity Pitch · 1st Place <strong>Tawazun Security Hackathon</strong> · 1st Place <strong>NYUAD Game Jam</strong> · 2nd Place <strong>AWS Startup Accelerator Challenge</strong>.</span>
+        </li>
+      </ul>
+
+      <figure>
+        <img src="./assets/proof_strip.png" alt="G[P]RC Summit 2026 panel, GISEC CyberE71 booth, KUCSC Summer School, KUCSC National CTF, Sandooq Al Watan 1st Place" loading="lazy">
+        <figcaption>G[P]RC Summit '26 · GISEC CyberE71 · KUCSC Summer School (750+) · National CTF · Sandooq Al Watan 1st Place</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <span>Zayed Alnuaimi · Abu Dhabi, UAE</span>
+    <span>plain html &amp; css · zero trackers</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      function currentTheme() {
+        var attr = root.getAttribute('data-theme');
+        if (attr) return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function updateLabel() {
+        btn.textContent = currentTheme() === 'dark' ? 'light' : 'dark';
+      }
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateLabel();
+      });
+      updateLabel();
+    })();
+  </script>
+</body>
+</html>
